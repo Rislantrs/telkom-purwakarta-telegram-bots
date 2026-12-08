@@ -148,7 +148,7 @@ Sistem ini dirancang, dikembangkan, diuji, dan didokumentasikan secara kolaborat
 | Nama Kontributor | Peran Utama | Bagian Pengerjaan pada Kode Sumber |
 | :--- | :--- | :--- |
 | **M Rislan Tristansyah** (NIM. 2307874) | Lead Developer & Integrasi Sistem | Arsitektur webhook `doPost`, `CacheService` idempotency, `LockService` anti-bentrok, parser order multi-skenario (`Bot_Rekap_Order_Teknisi_as_Sales.gs`), isolasi folder staging Google Drive (`Bot_Rekap_Cat_Tiang.gs`), deployment Web App, serta sanitasi kredensial via `PropertiesService`. |
-| **Muhhamad Rio Rizqiansyah** | Developer Validasi, Regex & Penjadwalan | Aturan `REGEX_RULES`, penapisan pesan Valins/Expand ODP dan ekstraksi kode tiang (`Bot_Rekap_Validasi_Tiang_Harian.gs`), deteksi duplikasi lintas sheet `DATA BOT` & `DATA MANUAL`, parsing metadata caption tiang, serta Time-Driven Trigger rekap otomatis pukul 12:00 & 15:00 WIB.. |
+| **Muhhamad Rio Rizqiansyah** | Developer Validasi, Regex & Penjadwalan | Aturan `REGEX_RULES`, penapisan pesan Valins/Expand ODP dan ekstraksi kode tiang (`Bot_Rekap_Validasi_Tiang_Harian.gs`), deteksi duplikasi lintas sheet `DATA BOT` & `DATA MANUAL`, parsing metadata caption tiang, serta Time-Driven Trigger rekap otomatis pukul 12:00 & 15:00 WIB. |
 | **Suhaila Fauzi Baktebeh** | Developer AI Vision, Profil & Dokumentasi | Integrasi Cascading Vision AI (`Gemini` & fallback `OpenRouter`), penyusunan prompt klasifikasi 4 slot foto dan tata letak grid 4-baris (`Bot_Rekap_Cat_Tiang.gs`), modul registrasi & manajemen profil sheet `TABEL` (`/regist`, `/ubah`, `/profil`), serta penyusunan struktur Spreadsheet dan dokumentasi operasional. |
 
 **Lokasi Implementasi:** PT Telkom Indonesia (Datel Purwakarta dan Telkom Akses STO Purwakarta)
