@@ -3,7 +3,12 @@
  * BOT TELEGRAM REKAP VALIDASI TIANG HARIAN (GOOGLE APPS SCRIPT)
  * ============================================================================
  * @file        Bot_Rekap_Validasi_Tiang_Harian.gs
- * @author      M Rislan Tristansyah
+ * @author      M Rislan Tristansyah, Muhhamad Rio Rizqiansyah, Suhaila Fauzi Baktebeh
+ *              - M Rislan Tristansyah      : Arsitektur webhook, LockService, & sanitasi kredensial
+ *              - Muhhamad Rio Rizqiansyah  : Regex validasi tiang, filter Valins/ODP, & trigger jadwal
+ *              - Suhaila Fauzi Baktebeh    : Skema sheet Raw Validasi Tiang & dokumentasi operasional
+ * @note        Seluruh kredensial (BOT_TOKEN) dan daftar teknisi telah disensor/dikosongkan
+ *              untuk keamanan data perusahaan sebelum publikasi ke GitHub.
  * @platform    Google Apps Script (Serverless Webhook & Time-Driven Trigger)
  * @description Sistem otomasi pencatatan laporan validasi tiang harian dari
  *              grup Telegram operasional ke Google Spreadsheet serta penyusunan
@@ -76,6 +81,7 @@ function doGet(e) {
  * @param {string} text Teks pesan atau caption dari Telegram.
  * @return {boolean} Bernilai true apabila pesan terdeteksi sebagai laporan Valins/Expand ODP.
  */
+// [Kontributor: Muhhamad Rio Rizqiansyah] Modul penapisan pesan non-validasi & ekstraksi regex
 function isValinsOrExpand(text) {
   if (!text) return false;
   const t = text.toUpperCase();
@@ -93,6 +99,7 @@ function isValinsOrExpand(text) {
  * serta mencatat laporan ke Google Spreadsheet.
  * @param {GoogleAppsScript.Events.DoPost} e Objek event payload JSON dari Telegram.
  */
+// [Kontributor: M Rislan Tristansyah] Handler utama webhook Telegram, LockService, & pencatatan sheet
 function doPost(e) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return;
@@ -209,6 +216,7 @@ function doPost(e) {
  * catatan pada sheet target dan mengirimkan laporan rekapitulasi ke grup Telegram.
  * @param {number|string} chatId ID chat grup atau pengguna tujuan pengiriman rekap.
  */
+// [Kontributor: Muhhamad Rio Rizqiansyah] Modul rekapitulasi target harian & Time-Driven Trigger
 function kirimRekap(chatId) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const rawSheet = ss.getSheetByName(NAMA_SHEET) || ss.getActiveSheet();

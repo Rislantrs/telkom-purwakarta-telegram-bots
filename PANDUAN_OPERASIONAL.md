@@ -1,6 +1,10 @@
 # BUKU PANDUAN TEKNIS DAN OPERASIONAL SISTEM OTOMASI BOT TELEGRAM TERINTEGRASI GOOGLE SPREADSHEET DAN GOOGLE APPS SCRIPT
 
-**Disusun oleh:** M Rislan Tristansyah (NIM. 2307874)  
+**Tim Pengembang & Kontributor:**  
+1. M Rislan Tristansyah (NIM. 2307874) - Arsitektur Webhook, Parser Order Teknisi, Drive Staging, & Sanitasi Kredensial  
+2. Muhhamad Rio Rizqiansyah - Modul Regex Validasi Tiang, Cek Duplikasi Lintas Sheet, & Trigger Rekap Otomatis  
+3. Suhaila Fauzi Baktebeh - Integrasi Cascading Vision AI, Manajemen Profil Sheet TABEL, & Tata Letak Grid/Dokumentasi  
+
 **Program Studi:** Sistem Telekomunikasi, Universitas Pendidikan Indonesia Kampus di Purwakarta  
 **Lokasi Implementasi:** PT Telkom Indonesia (Datel Purwakarta dan Telkom Akses STO Purwakarta)  
 **Repositori Resmi:** https://github.com/Rislantrs/telkom-purwakarta-telegram-bots
@@ -35,7 +39,7 @@ Panduan ini disusun sebagai rujukan operasional standar agar pengguna dan pengel
 | 3 | **Bot Evidensi Cat Tiang AI Vision** (`Bot_Rekap_Cat_Tiang.gs`) | Menampung foto evidensi pengecatan tiang sementara di Google Drive, mengklasifikasikan 4 foto terbaik menggunakan Vision AI, menyisipkan gambar ke sel tabel, dan membersihkan staging. | Tab `REKAPAN CAT TIANG` (`openById`), Google Drive folder `EVIDENSI_CAT_TIANG`, Gemini API & OpenRouter API. |
 
 ### 1.3 Arsitektur Alur Kerja dan Keamanan Kredensial
-Ketiga bot menerapkan arsitektur Webhook Berbasis Event (`doPost`). Setiap pesan masuk dikirim oleh server Telegram via HTTPS POST ke Web App Google Apps Script, dikunci menggunakan `LockService` untuk mencegah tabrakan baris serentak, lalu ditulis ke Google Spreadsheet. Seluruh rahasia (Token Bot, API Key, Spreadsheet ID, Web App URL) dikelola melalui `PropertiesService.getScriptProperties()` agar tidak tertulis langsung di repositori kode sumber.
+Ketiga bot menerapkan arsitektur Webhook Berbasis Event (`doPost`). Setiap pesan masuk dikirim oleh server Telegram via HTTPS POST ke Web App Google Apps Script, dikunci menggunakan `LockService` untuk mencegah tabrakan baris serentak, lalu ditulis ke Google Spreadsheet. Seluruh rahasia dan data sensitif perusahaan (Token Bot, API Key AI, Spreadsheet ID, Web App URL, serta daftar identitas/NIK teknisi) telah **disensor/dikosongkan** pada repositori publik dan dikelola melalui `PropertiesService.getScriptProperties()` agar aman dari kebocoran kredensial.
 
 ### 1.4 Persyaratan Akun dan Layanan
 - **Akun Google Workspace / Gmail:** Akses Google Sheets, Google Drive, dan Google Apps Script.

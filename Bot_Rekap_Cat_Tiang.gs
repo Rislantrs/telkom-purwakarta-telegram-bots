@@ -3,7 +3,12 @@
  * BOT TELEGRAM EVIDENSI CAT TIANG BERBASIS AI VISION (GOOGLE APPS SCRIPT)
  * ============================================================================
  * @file        Bot_Rekap_Cat_Tiang.gs
- * @author      M Rislan Tristansyah
+ * @author      M Rislan Tristansyah, Muhhamad Rio Rizqiansyah, Suhaila Fauzi Baktebeh
+ *              - Suhaila Fauzi Baktebeh    : Integrasi Cascading Vision AI (Gemini/OpenRouter) & grid foto 4-baris
+ *              - M Rislan Tristansyah      : Arsitektur staging Google Drive terisolasi & webhook doPost
+ *              - Muhhamad Rio Rizqiansyah  : Parsing metadata caption & pencocokan baris target REKAPAN CAT TIANG
+ * @note        Seluruh API Key (Gemini/OpenRouter/Groq), Token Bot, dan Spreadsheet ID telah disensor
+ *              dan dikelola melalui Script Properties sebelum publikasi ke GitHub.
  * @platform    Google Apps Script, Google Drive, Google Sheets, Telegram Bot API
  * @version     13.0 (Drive Staging Architecture & Cascading Vision AI)
  * @description Sistem otomasi pelaporan evidensi pengecatan tiang jaringan
@@ -226,6 +231,7 @@ function doGet(e) {
  * serta penguncian konkurensi melalui LockService.
  * @param {GoogleAppsScript.Events.DoPost} e Objek event payload JSON dari Telegram.
  */
+// [Kontributor: M Rislan Tristansyah] Handler webhook Telegram & alur penerimaan batch foto
 function doPost(e) {
   try {
     if (!e || !e.postData || !e.postData.contents) {
@@ -753,6 +759,7 @@ function processStagingSubsequent(chatId, userId, session, stagingData) {
  * @param {GoogleAppsScript.Base.Blob[]} blobs Array blob gambar yang akan dianalisis.
  * @return {Object} Hasil parsing klasifikasi foto beserta status keberhasilan.
  */
+// [Kontributor: Suhaila Fauzi Baktebeh] Modul klasifikasi 4 kategori foto via Cascading Vision AI
 function callCascadingVisionAI(captionText, blobs) {
   var prompt = buildPolePrompt(blobs.length, captionText);
 
@@ -951,6 +958,7 @@ function buildPolePrompt(numPhotos, captionText) {
  * @param {string} caption Teks mentah caption dari teknisi.
  * @return {{sektor: string, datek: string, tiket: string, validasiTiang: string}} Objek metadata terstruktur.
  */
+// [Kontributor: Muhhamad Rio Rizqiansyah] Modul ekstraksi metadata tiang & pencocokan baris spreadsheet
 function parseMetadata(caption) {
   var data = {
     validasiTiang: "",
@@ -1029,6 +1037,7 @@ function parseMetadata(caption) {
  * @param {GoogleAppsScript.Spreadsheet.Sheet} sheet Objek sheet target.
  * @param {number} targetRow Indeks baris awal blok (1-based).
  */
+// [Kontributor: Suhaila Fauzi Baktebeh] Modul tata letak grid 4-baris & penyisipan gambar ke sel
 function formatRowForEvidence(sheet, targetRow) {
   try {
     for (var r = 0; r < 4; r++) {

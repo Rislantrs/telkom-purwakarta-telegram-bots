@@ -4,7 +4,12 @@
  * ============================================================================
  * @file        Bot_Rekap_Order_Teknisi_as_Sales.gs
  *              (Catatan: Di editor Google Apps Script, salin isi file ini ke tab default `Code.gs`)
- * @author      M Rislan Tristansyah
+ * @author      M Rislan Tristansyah, Muhhamad Rio Rizqiansyah, Suhaila Fauzi Baktebeh
+ *              - M Rislan Tristansyah      : Webhook doPost, parser multi-skenario, & penyimpanan DATA BOT
+ *              - Muhhamad Rio Rizqiansyah  : Aturan REGEX_RULES & validasi duplikasi lintas sheet SC/WO
+ *              - Suhaila Fauzi Baktebeh    : Manajemen profil sheet TABEL (/regist, /ubah) & panduan bot
+ * @note        Seluruh data sensitif (BOT_TOKEN, WEBAPP_URL, data personil TABEL) telah disensor
+ *              dan dialihkan ke Script Properties sebelum publikasi ke GitHub.
  * @platform    Google Apps Script, Google Sheets, Telegram Bot API
  * @description Sistem otomasi pencatatan order Teknisi as Sales (kode SC dan WO)
  *              melalui bot Telegram dengan dukungan parsing multi-skenario,
@@ -65,7 +70,7 @@ const DAFTAR_TEKNISI_DEFAULT = [
 ];
 
 
-// 2. ATURAN REGEX & VALIDASI
+// 2. ATURAN REGEX & VALIDASI (Dikerjakan oleh: Muhhamad Rio Rizqiansyah)
 const REGEX_RULES = {
   STO_EXACT: /^(PWK|PLD|CBU)$/i,
   WA_HEADER: /^\[?\d{1,2}[:.]\d{2}\s*(?:AM|PM)?\s*,\s*\d{1,2}\/\d{1,2}\/\d{2,4}\]?\s*[^:]{1,40}:\s*/i,
@@ -78,7 +83,7 @@ const REGEX_RULES = {
   DIGIPOS_VALID: /^[A-Za-z0-9_.@-]{3,40}$/
 };
 
-// 3. HANDLER WEBHOOK TELEGRAM
+// 3. HANDLER WEBHOOK TELEGRAM (Dikerjakan oleh: M Rislan Tristansyah)
 /**
  * Mendaftarkan URL Web App Google Apps Script sebagai endpoint webhook resmi Telegram.
  * Jalankan fungsi ini satu kali setelah deployment selesai atau setelah URL Web App berubah.
@@ -350,7 +355,7 @@ function tentukanProfilOrder(telegramId, tgUsername, explicitData) {
   return null;
 }
 
-// 6. PARSER ORDER MULTI-SKENARIO
+// 6. PARSER ORDER MULTI-SKENARIO (Dikerjakan oleh: M Rislan Tristansyah)
 /**
  * Mengekstrak informasi identitas teknisi dan daftar order (STO, SC, WO) dari berbagai
  * gaya penulisan pesan teknisi secara fleksibel (berbaris, satu baris, atau multi-blok).
@@ -580,7 +585,7 @@ function parsePesanMultiSkenario(text) {
   };
 }
 
-// 7. PARSER REGISTRASI EKSPLISIT (/regist)
+// 7. PARSER REGISTRASI EKSPLISIT (/regist) (Dikerjakan oleh: Suhaila Fauzi Baktebeh)
 /**
  * Mem-parsing argumen perintah `/regist`, `/register`, `/daftar`, `/ubah`, `/ganti`, dan `/update`.
  * @param {string} text Teks perintah lengkap dari pengguna.
@@ -755,7 +760,7 @@ function prosesRegistrasi(chatId, telegramId, tgUsername, rawNik, rawNama, rawDi
   return kirimPesan(chatId, pesan, messageId);
 }
 
-// 8. CEK DUPLIKASI ORDER (Dioptimasi: Scan Hanya Kolom SC & WO)
+// 8. CEK DUPLIKASI ORDER (Dioptimasi: Scan Hanya Kolom SC & WO) (Dikerjakan oleh: Muhhamad Rio Rizqiansyah)
 /**
  * Memindai kolom SC dan WO pada sheet `DATA BOT` dan `DATA MANUAL` guna
  * menghasilkan struktur Set pencarian cepat untuk deteksi duplikasi order.
@@ -973,7 +978,7 @@ function simpanOrderKeSheet(chatId, profil, orders, parseErrors, messageId) {
   }
 }
 
-// 10. MANAJEMEN SHEET & DATABASE TEKNISI
+// 10. MANAJEMEN SHEET & DATABASE TEKNISI (Dikerjakan oleh: Suhaila Fauzi Baktebeh)
 /**
  * Mengambil objek sheet `DATA BOT` atau menginisialisasi sheet beserta header standarnya.
  * @param {GoogleAppsScript.Spreadsheet.Spreadsheet} ss Objek Spreadsheet aktif.

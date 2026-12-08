@@ -2,7 +2,7 @@
 
 Repositori ini berisi kumpulan skrip **Google Apps Script (.gs)** untuk otomasi pelaporan operasional lapangan berbasis **Bot Telegram**, **Google Sheets**, **Google Drive**, serta **Vision AI**. Sistem ini dikembangkan dan diimplementasikan dalam rangka kegiatan Program Penguatan Profesional Keahlian (P3Kh) di PT Telkom Indonesia (Datel Purwakarta dan Telkom Akses STO Purwakarta).
 
-Seluruh kredensial sensitif (seperti Token Bot Telegram, API Key AI, Spreadsheet ID, Web App URL, dan daftar data personil) telah dikosongkan pada repositori publik ini dan dikelola menggunakan `PropertiesService.getScriptProperties()` agar aman diterapkan di lingkungan produksi maupun pengembangan.
+> **Catatan Keamanan & Penyensoran Data Sensitif:** Seluruh kredensial privat dan data internal perusahaan (seperti `BOT_TOKEN`, `TELEGRAM_TOKEN`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `GROQ_API_KEY`, `SPREADSHEET_ID`, `WEBAPP_URL`, serta daftar NIK/nama/username teknisi pada `DAFTAR_TEKNISI` dan `DAFTAR_TEKNISI_DEFAULT`) telah **disensor/dikosongkan** pada repositori publik ini dan dialihkan pengelolaannya ke `PropertiesService.getScriptProperties()` demi menjaga kerahasiaan data operasional PT Telkom Indonesia.
 
 ---
 
@@ -141,8 +141,14 @@ Di editor Apps Script, buka menu **Project Settings (ikon roda gigi)** -> gulir 
 
 Panduan langkah demi langkah secara mendetail mulai dari pembuatan Spreadsheet, penggunaan `@BotFather`, konfigurasi Google Apps Script, deployment, hingga penanganan kendala tersedia pada dokumen **Buku Panduan Operasional Bot Telegram Pelaporan Lapangan** yang menyertai laporan proyek akhir P3Kh.
 
-## Penulis
+## Tim Pengembang dan Kontributor
 
-**M Rislan Tristansyah**
-Program Studi Sistem Telekomunikasi, Universitas Pendidikan Indonesia Kampus di Purwakarta
-Pelaksana Program P3Kh PT Telkom Indonesia (Datel Purwakarta dan Telkom Akses STO Purwakarta)
+Sistem ini dirancang, dikembangkan, diuji, dan didokumentasikan secara kolaboratif oleh tim pelaksana P3Kh Program Studi Sistem Telekomunikasi UPI Kampus di Purwakarta:
+
+| Nama Kontributor | Peran Utama | Bagian Pengerjaan pada Kode Sumber |
+| :--- | :--- | :--- |
+| **M Rislan Tristansyah** (NIM. 2307874) | Lead Developer & Integrasi Sistem | Arsitektur webhook `doPost`, `CacheService` idempotency, `LockService` anti-bentrok, parser order multi-skenario (`Bot_Rekap_Order_Teknisi_as_Sales.gs`), isolasi folder staging Google Drive (`Bot_Rekap_Cat_Tiang.gs`), deployment Web App, serta sanitasi kredensial via `PropertiesService`. |
+| **Muhhamad Rio Rizqiansyah** | Developer Validasi, Regex & Penjadwalan | Aturan `REGEX_RULES`, penapisan pesan Valins/Expand ODP dan ekstraksi kode tiang (`Bot_Rekap_Validasi_Tiang_Harian.gs`), deteksi duplikasi lintas sheet `DATA BOT` & `DATA MANUAL`, parsing metadata caption tiang, serta Time-Driven Trigger rekap otomatis pukul 12:00 & 15:00 WIB. |
+| **Suhaila Fauzi Baktebeh** | Developer AI Vision, Profil & Dokumentasi | Integrasi Cascading Vision AI (`Gemini` & fallback `OpenRouter`), penyusunan prompt klasifikasi 4 slot foto dan tata letak grid 4-baris (`Bot_Rekap_Cat_Tiang.gs`), modul registrasi & manajemen profil sheet `TABEL` (`/regist`, `/ubah`, `/profil`), serta penyusunan struktur Spreadsheet dan dokumentasi operasional. |
+
+**Lokasi Implementasi:** PT Telkom Indonesia (Datel Purwakarta dan Telkom Akses STO Purwakarta)
